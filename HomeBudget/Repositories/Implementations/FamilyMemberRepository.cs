@@ -16,7 +16,7 @@ namespace HomeBudget.Repositories.Implementations
 
         public FamilyMember ReadFamilyMemberById(int id)
         {
-            return FamilyMember.CreateEntity(0, string.Empty, []);
+            return FamilyMember.CreateEntity(0, string.Empty, [], Preferences.None);
         }
 
         public void CreateFamilyMember(FamilyMember familyMember) { }

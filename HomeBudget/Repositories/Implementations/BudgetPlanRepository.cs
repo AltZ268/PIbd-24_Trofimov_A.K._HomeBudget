@@ -9,7 +9,7 @@ namespace HomeBudget.Repositories.Implementations
 {
     public class BudgetPlanRepository : IBudgetPlanRepository
     {
-        public IEnumerable<BudgetPlan> BudgetPlans(DateTime? dateFrom = null, DateTime? dateTo = null, BudgetStatus? budgetStatus = null)
+        public IEnumerable<BudgetPlan> ReadBudgetPlans(DateTime? dateFrom = null, DateTime? dateTo = null, BudgetStatus? budgetStatus = null)
         {
             return [];
         }

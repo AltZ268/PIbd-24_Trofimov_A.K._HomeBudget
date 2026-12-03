@@ -14,13 +14,16 @@ namespace HomeBudget.Entities
 
         public IEnumerable<FamilyMemberIncomeSourse> FamilyMemberIncomeSourses { get; private set; } = [];
 
-        public static FamilyMember CreateEntity(int id, string name, IEnumerable<FamilyMemberIncomeSourse> familyMemberIncomeSourses)
+        public Preferences Preferences { get; private set; }
+
+        public static FamilyMember CreateEntity(int id, string name, IEnumerable<FamilyMemberIncomeSourse> familyMemberIncomeSourses, Preferences preferences)
         {
             return new FamilyMember
             {
                 Id = id,
                 Name = name,
-                FamilyMemberIncomeSourses = familyMemberIncomeSourses
+                FamilyMemberIncomeSourses = familyMemberIncomeSourses,
+                Preferences = preferences
             };
         }
     }

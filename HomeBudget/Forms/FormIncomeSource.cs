@@ -71,6 +71,6 @@ namespace HomeBudget.Forms
 
         private void ButtonCancel_Click(object sender, EventArgs e) => Close();
 
-        private IncomeSource CreateIncomeSource(int id) => IncomeSource.CreateEntity(id, textBoxType.Text)
+        private IncomeSource CreateIncomeSource(int id) => IncomeSource.CreateEntity(id, textBoxType.Text);
     }
 }

@@ -9,7 +9,7 @@ namespace HomeBudget.Repositories
 {
     public interface IBudgetPlanRepository
     {
-        IEnumerable<BudgetPlan> BudgetPlans(DateTime? dateFrom = null, DateTime? dateTo = null, BudgetStatus? budgetStatus = null);
+        IEnumerable<BudgetPlan> ReadBudgetPlans(DateTime? dateFrom = null, DateTime? dateTo = null, BudgetStatus? budgetStatus = null);
 
         BudgetPlan ReadBudgetPlanById(int id);
 
