@@ -41,7 +41,7 @@
 			panel.Controls.Add(buttonUpdateBudgetPlan);
 			panel.Controls.Add(buttonCreateBudgetPlan);
 			panel.Dock = DockStyle.Right;
-			panel.Location = new Point(454, 0);
+			panel.Location = new Point(554, 0);
 			panel.Name = "panel";
 			panel.Size = new Size(130, 261);
 			panel.TabIndex = 0;
@@ -81,14 +81,14 @@
 			dataGridView.ReadOnly = true;
 			dataGridView.RowHeadersVisible = false;
 			dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-			dataGridView.Size = new Size(454, 261);
+			dataGridView.Size = new Size(554, 261);
 			dataGridView.TabIndex = 1;
 			// 
 			// FormBudgetPlans
 			// 
 			AutoScaleDimensions = new SizeF(7F, 15F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(584, 261);
+			ClientSize = new Size(684, 261);
 			Controls.Add(dataGridView);
 			Controls.Add(panel);
 			Name = "FormBudgetPlans";

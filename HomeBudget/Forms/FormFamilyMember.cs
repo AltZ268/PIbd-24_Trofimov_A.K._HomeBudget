@@ -1,4 +1,5 @@
 ﻿using HomeBudget.Entities;
+using HomeBudget.Enums;
 using HomeBudget.Repositories;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,8 @@ namespace HomeBudget.Forms
 	public partial class FormFamilyMember : Form
 	{
 		private readonly IFamilyMemberRepository _familyMemberRepository;
+
+		private readonly IFamilyMemberIncomeSourceRepository _familyMemberIncomeSourceRepository;
 
 		private int? _familyMemberId;
 
@@ -45,10 +48,11 @@ namespace HomeBudget.Forms
 			}
 		}
 
-		public FormFamilyMember(IFamilyMemberRepository familyMemberRepository, IIncomeSourceRepository incomeSourceRepository)
+		public FormFamilyMember(IFamilyMemberRepository familyMemberRepository, IIncomeSourceRepository incomeSourceRepository, IFamilyMemberIncomeSourceRepository familyMemberIncomeSourceRepository)
 		{
 			InitializeComponent();
 			_familyMemberRepository = familyMemberRepository ?? throw new ArgumentNullException(nameof(familyMemberRepository));
+			_familyMemberIncomeSourceRepository = familyMemberIncomeSourceRepository ?? throw new ArgumentNullException(nameof(familyMemberIncomeSourceRepository));
 			checkedListBoxPreferences.DataContext = incomeSourceRepository;
 			foreach (var elem in Enum.GetValues(typeof(Preferences)))
 			{
@@ -84,7 +88,7 @@ namespace HomeBudget.Forms
 
 		private FamilyMember CreateFamilyMember(int id)
 		{
-			Preferences preferences = Preferences.None;
+			Preferences preferences = Preferences.Нет;
 			foreach (var elem in checkedListBoxPreferences.CheckedItems)
 			{
 				preferences |= (Preferences)elem;
@@ -101,7 +105,9 @@ namespace HomeBudget.Forms
 				{
 					continue;
 				}
-				list.Add(FamilyMemberIncomeSourse.CreateElement(0, Convert.ToInt32(row.Cells["ColumnIncomeSource"].Value)));
+				FamilyMemberIncomeSourse familyMemberIncomeSourse = FamilyMemberIncomeSourse.CreateElement(0, Convert.ToInt32(row.Cells["ColumnIncomeSource"].Value));
+				list.Add(familyMemberIncomeSourse);
+				_familyMemberIncomeSourceRepository.CreateFamilyMemberIncomeSource(familyMemberIncomeSourse);
 			}
 			return list;
 		}

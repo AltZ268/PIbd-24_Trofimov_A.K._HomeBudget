@@ -45,7 +45,7 @@
 			panel.Dock = DockStyle.Right;
 			panel.Location = new Point(462, 0);
 			panel.Name = "panel";
-			panel.Size = new Size(122, 261);
+			panel.Size = new Size(122, 361);
 			panel.TabIndex = 0;
 			// 
 			// buttonDeleteIncomeSource
@@ -93,14 +93,14 @@
 			dataGridView.ReadOnly = true;
 			dataGridView.RowHeadersVisible = false;
 			dataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-			dataGridView.Size = new Size(462, 261);
+			dataGridView.Size = new Size(462, 361);
 			dataGridView.TabIndex = 1;
 			// 
 			// FormIncomeSources
 			// 
 			AutoScaleDimensions = new SizeF(7F, 15F);
 			AutoScaleMode = AutoScaleMode.Font;
-			ClientSize = new Size(584, 261);
+			ClientSize = new Size(584, 361);
 			Controls.Add(dataGridView);
 			Controls.Add(panel);
 			Name = "FormIncomeSources";

@@ -1,4 +1,5 @@
 ﻿using HomeBudget.Entities;
+using HomeBudget.Enums;
 using HomeBudget.Repositories;
 using System;
 using System.Collections.Generic;
@@ -55,7 +56,7 @@ namespace HomeBudget.Forms
 		{
 			try
 			{
-				if (comboBoxStatus.SelectedIndex < 1)
+				if (comboBoxStatus.SelectedIndex < 0)
 				{
 					throw new Exception("Имеются незаполненные поля");
 				}

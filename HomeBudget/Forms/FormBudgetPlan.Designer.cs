@@ -167,6 +167,7 @@
 			Controls.Add(labelExpences);
 			Controls.Add(labelRevenues);
 			Name = "FormBudgetPlan";
+			StartPosition = FormStartPosition.CenterParent;
 			Text = "План бюджета";
 			((System.ComponentModel.ISupportInitialize)numericUpDownRevenues).EndInit();
 			((System.ComponentModel.ISupportInitialize)numericUpDownExpences).EndInit();

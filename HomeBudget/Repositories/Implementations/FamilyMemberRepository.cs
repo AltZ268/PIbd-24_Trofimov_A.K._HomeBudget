@@ -1,4 +1,5 @@
 ﻿using HomeBudget.Entities;
+using HomeBudget.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,7 @@ namespace HomeBudget.Repositories.Implementations
 
         public FamilyMember ReadFamilyMemberById(int id)
         {
-            return FamilyMember.CreateEntity(0, string.Empty, [], Preferences.None);
+            return FamilyMember.CreateEntity(0, string.Empty, [], Preferences.Нет);
         }
 
         public void CreateFamilyMember(FamilyMember familyMember) { }
