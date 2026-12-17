@@ -49,7 +49,14 @@ namespace HomeBudget.Forms
 		{
 			InitializeComponent();
 			_familyMemberRepository = familyMemberRepository ?? throw new ArgumentNullException(nameof(familyMemberRepository));
-			checkedListBoxIncomeSources.DataContext = incomeSourceRepository;
+			checkedListBoxPreferences.DataContext = incomeSourceRepository;
+			foreach (var elem in Enum.GetValues(typeof(Preferences)))
+			{
+				checkedListBoxPreferences.Items.Add(elem);
+			}
+			ColumnIncomeSource.DataSource = incomeSourceRepository.ReadIncomeSources();
+			ColumnIncomeSource.DisplayMember = "Type";
+			ColumnIncomeSource.ValueMember = "Id";
 		}
 
 		private void buttonSave_Click(object sender, EventArgs e)
@@ -82,7 +89,21 @@ namespace HomeBudget.Forms
 			{
 				preferences |= (Preferences)elem;
 			}
-			return FamilyMember.CreateEntity(id, textBoxName.Text, [], preferences);
+			return FamilyMember.CreateEntity(id, textBoxName.Text, CreateListFromDataGrid(), preferences);
+		}
+
+		private List<FamilyMemberIncomeSourse> CreateListFromDataGrid()
+		{
+			var list = new List<FamilyMemberIncomeSourse>();
+			foreach (DataGridViewRow row in dataGridViewIncomeSources.Rows)
+			{
+				if (row.Cells["ColumnIncomeSource"].Value == null)
+				{
+					continue;
+				}
+				list.Add(FamilyMemberIncomeSourse.CreateElement(0, Convert.ToInt32(row.Cells["ColumnIncomeSource"].Value)));
+			}
+			return list;
 		}
 
 		private void buttonCancel_Click(object sender, EventArgs e) => Close();
