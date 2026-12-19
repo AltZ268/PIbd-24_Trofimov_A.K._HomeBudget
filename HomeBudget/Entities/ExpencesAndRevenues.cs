@@ -3,20 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HomeBudget.Entities
 {
     public class ExpencesAndRevenues
     {
-        public int Id { get; private set; }
+		[Key]
+		public int Id { get; private set; }
 
         public int Income {  get; private set; }
 
         public int FamilyMemberId { get; private set; }
 
-        public string Description { get; private set; } = string.Empty;
+		[Required, MaxLength(500)]
+		public string Description { get; private set; } = string.Empty;
 
-        public DateTime Date {  get; private set; }
+		[Column(TypeName = "timestamp without time zone")]
+		public DateTime Date {  get; private set; }
 
         public int BudgetPlanId { get; private set; }
 

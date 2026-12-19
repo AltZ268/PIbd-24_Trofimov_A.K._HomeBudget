@@ -25,29 +25,16 @@ namespace HomeBudget.Repositories.Implementations
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{
-			modelBuilder.Entity<BudgetPlan>(e =>
-			{
-				e.Property(x => x.StartingDate).HasColumnType("timestamp without time zone");
-				e.Property(x => x.EndingDate).HasColumnType("timestamp without time zone");
-			});
-
 			modelBuilder.Entity<ExpencesAndRevenues>(e =>
 			{
-				e.Property(x => x.Date).HasColumnType("timestamp without time zone");
-				e.Property(x => x.Description).IsRequired();
 				e.HasOne<FamilyMember>().WithMany().HasForeignKey(x => x.FamilyMemberId).OnDelete(DeleteBehavior.Restrict);
 				e.HasOne<BudgetPlan>().WithMany().HasForeignKey(x => x.BudgetPlanId).OnDelete(DeleteBehavior.Cascade);
 			});
-
-			modelBuilder.Entity<FamilyMember>(e =>
+			modelBuilder.Entity<FamilyMemberIncomeSourse>(e =>
 			{
-				e.Property(x => x.Name).IsRequired();
-				e.HasMany(x => x.FamilyMemberIncomeSourses).WithOne().HasForeignKey(x => x.FamilyMemberId).OnDelete(DeleteBehavior.Cascade);
+				e.HasOne(x => x.FamilyMember).WithMany(x => x.FamilyMemberIncomeSourses).HasForeignKey(x => x.FamilyMemberId).OnDelete(DeleteBehavior.Cascade);
+				e.HasOne(x => x.IncomeSource).WithMany().HasForeignKey(x => x.IncomeSourseId).OnDelete(DeleteBehavior.Restrict);
 			});
-
-			modelBuilder.Entity<IncomeSource>(e => e.Property(x => x.Type).IsRequired());
-
-			modelBuilder.Entity<FamilyMemberIncomeSourse>(e => e.HasOne<IncomeSource>().WithMany().HasForeignKey(x => x.IncomeSourseId).OnDelete(DeleteBehavior.Restrict));
 		}
 	}
 }

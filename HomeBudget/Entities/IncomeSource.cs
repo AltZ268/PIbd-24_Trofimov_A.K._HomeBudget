@@ -3,14 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HomeBudget.Entities
 {
     public class IncomeSource
     {
-        public int Id { get; private set; }
+		[Key]
+		public int Id { get; private set; }
 
-        public string Type { get; private set; } = string.Empty;
+		[Required, MaxLength(100)]
+		public string Type { get; private set; } = string.Empty;
 
         public static IncomeSource CreateEntity(int id, string type)
         {

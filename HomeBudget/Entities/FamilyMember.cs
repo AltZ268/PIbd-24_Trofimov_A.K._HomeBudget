@@ -4,14 +4,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HomeBudget.Entities
 {
     public class FamilyMember
     {
-        public int Id { get; private set; }
+		[Key]
+		public int Id { get; private set; }
 
-        public string Name { get; private set; } = string.Empty;
+		[Required, MaxLength(100)]
+		public string Name { get; private set; } = string.Empty;
 
 		public List<FamilyMemberIncomeSourse> FamilyMemberIncomeSourses { get; private set; } = [];
 
