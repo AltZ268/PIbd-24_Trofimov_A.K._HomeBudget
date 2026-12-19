@@ -54,6 +54,7 @@
 			// 
 			numericUpDownIncome.Location = new Point(152, 22);
 			numericUpDownIncome.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+			numericUpDownIncome.Minimum = new decimal(new int[] { 1000000, 0, 0, int.MinValue });
 			numericUpDownIncome.Name = "numericUpDownIncome";
 			numericUpDownIncome.Size = new Size(120, 23);
 			numericUpDownIncome.TabIndex = 1;

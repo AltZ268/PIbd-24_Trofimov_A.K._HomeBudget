@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Unity;
+using Microsoft.EntityFrameworkCore;
 
 namespace HomeBudget.Forms
 {
@@ -36,10 +37,16 @@ namespace HomeBudget.Forms
                 MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+		private void LoadList()
+		{
+			dataGridView.DataSource = _familyMemberRepository.ReadFamilyMembers();
+			if (dataGridView.Columns["FamilyMemberIncomeSourses"] != null)
+			{
+				dataGridView.Columns["FamilyMemberIncomeSourses"].Visible = false;
+			}
+		}
 
-        private void LoadList() => dataGridView.DataSource = _familyMemberRepository.ReadFamilyMembers();
-
-        private bool TryGetIdentifierFromSelectedRow(out int id)
+		private bool TryGetIdentifierFromSelectedRow(out int id)
         {
             id = 0;
             if (dataGridView.SelectedRows.Count < 1)
@@ -98,7 +105,11 @@ namespace HomeBudget.Forms
                 _familyMemberRepository.DeleteFamilyMember(findId);
                 LoadList();
             }
-            catch (Exception ex)
+			catch (DbUpdateException)
+			{
+				MessageBox.Show("Член семьи используется в операциях и не может быть удалён", "Ошибка при удалении", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
+			catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Ошибка при удалении", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
