@@ -21,7 +21,8 @@ namespace HomeBudget
         private static IUnityContainer CreateContainer()
         {
             var container = new UnityContainer();
-            container.RegisterType<IBudgetPlanRepository, BudgetPlanRepository>(new TransientLifetimeManager());
+			container.RegisterType<DataContext>(new TransientLifetimeManager());
+			container.RegisterType<IBudgetPlanRepository, BudgetPlanRepository>(new TransientLifetimeManager());
             container.RegisterType<IExpencesAndRevenuesRepository, ExpencesAndRevenuesRepository>(new TransientLifetimeManager());
             container.RegisterType<IFamilyMemberRepository, FamilyMemberRepository>(new TransientLifetimeManager());
             container.RegisterType<IIncomeSourceRepository, IncomeSourceRepository>(new TransientLifetimeManager());

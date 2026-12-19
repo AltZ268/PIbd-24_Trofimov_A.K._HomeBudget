@@ -12,9 +12,11 @@ namespace HomeBudget.Entities
 
         public int IncomeSourseId { get; private set; }
 
-        public static FamilyMemberIncomeSourse CreateElement(int id, int incomeSourceId)
-        {
-            return new FamilyMemberIncomeSourse { Id = id, IncomeSourseId = incomeSourceId };
-        }
-    }
+		public int FamilyMemberId { get; private set; }
+
+		public static FamilyMemberIncomeSourse CreateElement(int id, int incomeSourceId, int familyMemberId = 0)
+		{
+			return new FamilyMemberIncomeSourse { Id = id, IncomeSourseId = incomeSourceId, FamilyMemberId = familyMemberId };
+		}
+	}
 }

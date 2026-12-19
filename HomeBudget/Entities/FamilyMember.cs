@@ -13,9 +13,9 @@ namespace HomeBudget.Entities
 
         public string Name { get; private set; } = string.Empty;
 
-        public IEnumerable<FamilyMemberIncomeSourse> FamilyMemberIncomeSourses { get; private set; } = [];
+		public List<FamilyMemberIncomeSourse> FamilyMemberIncomeSourses { get; private set; } = [];
 
-        public Preferences Preferences { get; private set; }
+		public Preferences Preferences { get; private set; }
 
         public static FamilyMember CreateEntity(int id, string name, IEnumerable<FamilyMemberIncomeSourse> familyMemberIncomeSourses, Preferences preferences)
         {
@@ -23,7 +23,7 @@ namespace HomeBudget.Entities
             {
                 Id = id,
                 Name = name,
-                FamilyMemberIncomeSourses = familyMemberIncomeSourses,
+                FamilyMemberIncomeSourses = familyMemberIncomeSourses.ToList(),
                 Preferences = preferences
             };
         }
