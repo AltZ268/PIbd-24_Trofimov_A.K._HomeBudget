@@ -21,6 +21,8 @@ namespace HomeBudget.Forms
 
 		private int? _familyMemberId;
 
+		[Browsable(false)]
+		[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
 		public int Id
 		{
 			set
