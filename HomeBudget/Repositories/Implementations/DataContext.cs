@@ -19,10 +19,7 @@ namespace HomeBudget.Repositories.Implementations
 
 		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 		{
-			var config = new ConfigurationBuilder()
-				.SetBasePath(AppContext.BaseDirectory)
-				.AddJsonFile("appsettings.json", optional: false)
-				.Build();
+			var config = new ConfigurationBuilder().SetBasePath(AppContext.BaseDirectory).AddJsonFile("appsettings.json", optional: false).Build();
 			optionsBuilder.UseNpgsql(config.GetConnectionString("DefaultConnection"));
 		}
 
@@ -50,8 +47,7 @@ namespace HomeBudget.Repositories.Implementations
 
 			modelBuilder.Entity<IncomeSource>(e => e.Property(x => x.Type).IsRequired());
 
-			modelBuilder.Entity<FamilyMemberIncomeSourse>(e =>
-				e.HasOne<IncomeSource>().WithMany().HasForeignKey(x => x.IncomeSourseId).OnDelete(DeleteBehavior.Restrict));
+			modelBuilder.Entity<FamilyMemberIncomeSourse>(e => e.HasOne<IncomeSource>().WithMany().HasForeignKey(x => x.IncomeSourseId).OnDelete(DeleteBehavior.Restrict));
 		}
 	}
 }

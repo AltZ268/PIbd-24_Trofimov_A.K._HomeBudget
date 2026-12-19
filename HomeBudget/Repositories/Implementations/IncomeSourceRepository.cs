@@ -1,28 +1,58 @@
 ﻿using HomeBudget.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace HomeBudget.Repositories.Implementations
 {
-    public class IncomeSourceRepository : IIncomeSourceRepository
-    {
-        public IEnumerable<IncomeSource> ReadIncomeSources()
-        {
-            return [];
-        }
+	public class IncomeSourceRepository : IIncomeSourceRepository
+	{
+		private readonly DataContext _context;
 
-        public IncomeSource ReadIncomeSourceById(int id)
-        {
-            return IncomeSource.CreateEntity(0, string.Empty);
-        }
+		public IncomeSourceRepository(DataContext context)
+		{
+			_context = context;
+		}
 
-        public void CreateIncomeSource(IncomeSource incomeSource) { }
+		public IEnumerable<IncomeSource> ReadIncomeSources()
+		{
+			return _context.IncomeSources.AsNoTracking().ToList();
+		}
 
-        public void UpdateIncomeSource(IncomeSource incomeSource) { }
+		public IncomeSource ReadIncomeSourceById(int id)
+		{
+			return _context.IncomeSources.AsNoTracking().FirstOrDefault(x => x.Id == id)
+				?? IncomeSource.CreateEntity(0, string.Empty);
+		}
 
-        public void DeleteIncomeSource(int id) { }
-    }
+		public void CreateIncomeSource(IncomeSource incomeSource)
+		{
+			_context.IncomeSources.Add(IncomeSource.CreateEntity(0, incomeSource.Type));
+			_context.SaveChanges();
+		}
+
+		public void UpdateIncomeSource(IncomeSource incomeSource)
+		{
+			var existing = _context.IncomeSources.FirstOrDefault(x => x.Id == incomeSource.Id);
+
+			if (existing is null)
+			{
+				return;
+			}
+
+			_context.Entry(existing).CurrentValues.SetValues(incomeSource);
+			_context.SaveChanges();
+		}
+
+		public void DeleteIncomeSource(int id)
+		{
+			var existing = _context.IncomeSources.Find(id);
+
+			if (existing is null)
+			{
+				return;
+			}
+
+			_context.IncomeSources.Remove(existing);
+			_context.SaveChanges();
+		}
+	}
 }

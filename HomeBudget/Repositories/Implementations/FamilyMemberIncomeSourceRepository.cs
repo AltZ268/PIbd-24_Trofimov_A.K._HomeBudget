@@ -1,19 +1,28 @@
 ﻿using HomeBudget.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace HomeBudget.Repositories.Implementations
 {
 	public class FamilyMemberIncomeSourceRepository : IFamilyMemberIncomeSourceRepository
 	{
-		public IEnumerable<FamilyMemberIncomeSourse> ReadFamilyMemberIncomeSources()
+		private readonly DataContext _context;
+
+		public FamilyMemberIncomeSourceRepository(DataContext context)
 		{
-			return [];
+			_context = context;
 		}
 
-		public void CreateFamilyMemberIncomeSource(FamilyMemberIncomeSourse familyMemberIncomeSourse) { }
+		public IEnumerable<FamilyMemberIncomeSourse> ReadFamilyMemberIncomeSources()
+		{
+			return _context.FamilyMemberIncomeSourses.AsNoTracking().ToList();
+		}
+
+		public void CreateFamilyMemberIncomeSource(FamilyMemberIncomeSourse familyMemberIncomeSourse)
+		{
+			var entity = FamilyMemberIncomeSourse.CreateElement(0, familyMemberIncomeSourse.IncomeSourseId, familyMemberIncomeSourse.FamilyMemberId);
+
+			_context.FamilyMemberIncomeSourses.Add(entity);
+			_context.SaveChanges();
+		}
 	}
 }
