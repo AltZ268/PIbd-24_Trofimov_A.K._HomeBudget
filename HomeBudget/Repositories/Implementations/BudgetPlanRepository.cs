@@ -56,7 +56,7 @@ namespace HomeBudget.Repositories.Implementations
 			}
 			catch (Exception ex)
 			{
-				_logger.LogError(ex, "Ошибка при создании источника дохода");
+				_logger.LogError(ex, "Ошибка при создании плана бюджета");
 				throw;
 			}
 		}

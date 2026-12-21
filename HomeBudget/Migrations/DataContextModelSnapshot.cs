@@ -66,7 +66,8 @@ namespace HomeBudget.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<int>("FamilyMemberId")
                         .HasColumnType("integer");
@@ -93,7 +94,8 @@ namespace HomeBudget.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<int>("Preferences")
                         .HasColumnType("integer");
@@ -136,7 +138,8 @@ namespace HomeBudget.Migrations
 
                     b.Property<string>("Type")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.HasKey("Id");
 
@@ -160,17 +163,21 @@ namespace HomeBudget.Migrations
 
             modelBuilder.Entity("HomeBudget.Entities.FamilyMemberIncomeSourse", b =>
                 {
-                    b.HasOne("HomeBudget.Entities.FamilyMember", null)
+                    b.HasOne("HomeBudget.Entities.FamilyMember", "FamilyMember")
                         .WithMany("FamilyMemberIncomeSourses")
                         .HasForeignKey("FamilyMemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("HomeBudget.Entities.IncomeSource", null)
+                    b.HasOne("HomeBudget.Entities.IncomeSource", "IncomeSource")
                         .WithMany()
                         .HasForeignKey("IncomeSourseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("FamilyMember");
+
+                    b.Navigation("IncomeSource");
                 });
 
             modelBuilder.Entity("HomeBudget.Entities.FamilyMember", b =>
