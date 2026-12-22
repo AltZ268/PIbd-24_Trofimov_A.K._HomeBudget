@@ -128,7 +128,7 @@
             MinimizeBox = false;
             Name = "FormOperationsReport";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Расходы члена семьи";
+            Text = "Доходы/расходы члена семьи";
             ResumeLayout(false);
             PerformLayout();
         }

@@ -85,7 +85,7 @@
             MinimizeBox = false;
             Name = "FormExpensesPieChartReport";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "FormExpensesPieChartReport";
+            Text = "Диаграмма расходов";
             ResumeLayout(false);
             PerformLayout();
         }
