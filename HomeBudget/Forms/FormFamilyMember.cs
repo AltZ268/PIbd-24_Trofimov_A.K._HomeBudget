@@ -1,15 +1,7 @@
 ﻿using HomeBudget.Entities;
 using HomeBudget.Enums;
 using HomeBudget.Repositories;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace HomeBudget.Forms
 {
@@ -17,10 +9,10 @@ namespace HomeBudget.Forms
 	{
 		private readonly IFamilyMemberRepository _familyMemberRepository;
 
-		private readonly IFamilyMemberIncomeSourceRepository _familyMemberIncomeSourceRepository;
-
 		private int? _familyMemberId;
 
+		[Browsable(false)]
+		[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
 		public int Id
 		{
 			set
@@ -32,6 +24,7 @@ namespace HomeBudget.Forms
 					{
 						throw new InvalidDataException(nameof(familyMember));
 					}
+					textBoxName.Text = familyMember.Name;
 					foreach (Preferences elem in Enum.GetValues(typeof(Preferences)))
 					{
 						if ((elem & familyMember.Preferences) != 0)
@@ -39,21 +32,26 @@ namespace HomeBudget.Forms
 							checkedListBoxPreferences.SetItemChecked(checkedListBoxPreferences.Items.IndexOf(elem), true);
 						}
 					}
+					dataGridViewIncomeSources.Rows.Clear();
+					foreach (var source in familyMember.FamilyMemberIncomeSourses)
+					{
+						int rowIndex = dataGridViewIncomeSources.Rows.Add();
+						dataGridViewIncomeSources.Rows[rowIndex].Cells["ColumnIncomeSource"].Value = source.IncomeSourseId;
+					}
+					_familyMemberId = value;
 				}
 				catch (Exception ex)
 				{
 					MessageBox.Show(ex.Message, "Ошибка при получении данных", MessageBoxButtons.OK, MessageBoxIcon.Error);
-					return;
 				}
 			}
 		}
 
-		public FormFamilyMember(IFamilyMemberRepository familyMemberRepository, IIncomeSourceRepository incomeSourceRepository, IFamilyMemberIncomeSourceRepository familyMemberIncomeSourceRepository)
+		public FormFamilyMember(IFamilyMemberRepository familyMemberRepository, IIncomeSourceRepository incomeSourceRepository)
 		{
 			InitializeComponent();
 			_familyMemberRepository = familyMemberRepository ?? throw new ArgumentNullException(nameof(familyMemberRepository));
-			_familyMemberIncomeSourceRepository = familyMemberIncomeSourceRepository ?? throw new ArgumentNullException(nameof(familyMemberIncomeSourceRepository));
-			checkedListBoxPreferences.DataContext = incomeSourceRepository;
+
 			foreach (var elem in Enum.GetValues(typeof(Preferences)))
 			{
 				checkedListBoxPreferences.Items.Add(elem);
@@ -79,6 +77,7 @@ namespace HomeBudget.Forms
 				{
 					_familyMemberRepository.CreateFamilyMember(CreateFamilyMember(0));
 				}
+				Close();
 			}
 			catch (Exception ex)
 			{
@@ -105,9 +104,8 @@ namespace HomeBudget.Forms
 				{
 					continue;
 				}
-				FamilyMemberIncomeSourse familyMemberIncomeSourse = FamilyMemberIncomeSourse.CreateElement(0, Convert.ToInt32(row.Cells["ColumnIncomeSource"].Value));
-				list.Add(familyMemberIncomeSourse);
-				_familyMemberIncomeSourceRepository.CreateFamilyMemberIncomeSource(familyMemberIncomeSourse);
+
+				list.Add(FamilyMemberIncomeSourse.CreateElement(0, Convert.ToInt32(row.Cells["ColumnIncomeSource"].Value)));
 			}
 			return list;
 		}

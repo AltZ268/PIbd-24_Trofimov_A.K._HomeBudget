@@ -18,7 +18,9 @@ namespace HomeBudget.Forms
 
         private int? _incomeSourceId;
 
-        public int Id
+		[Browsable(false)]
+		[DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+		public int Id
         {
             set
             {

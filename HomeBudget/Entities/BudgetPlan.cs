@@ -4,20 +4,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HomeBudget.Entities
 {
     public class BudgetPlan
     {
-        public int Id { get; private set; }
+		[Key]
+		public int Id { get; private set; }
 
         public int TotalExpences { get; private set; }
 
         public int TotalRevenue { get; private set; }
 
-        public DateTime StartingDate { get; private set; }
+		[Column(TypeName = "timestamp without time zone")]
+		public DateTime StartingDate { get; private set; }
 
-        public DateTime EndingDate { get; private set; }
+		[Column(TypeName = "timestamp without time zone")]
+		public DateTime EndingDate { get; private set; }
 
         public BudgetStatus Status { get; private set; }
 

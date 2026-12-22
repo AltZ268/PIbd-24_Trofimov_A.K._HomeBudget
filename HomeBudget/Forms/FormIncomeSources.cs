@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Unity;
+using Microsoft.EntityFrameworkCore;
 
 namespace HomeBudget.Forms
 {
@@ -97,6 +98,10 @@ namespace HomeBudget.Forms
 			{
 				_incomeSourceRepository.DeleteIncomeSource(findId);
 				LoadList();
+			}
+			catch (DbUpdateException)
+			{
+				MessageBox.Show("Источник дохода используется у членов семьи и не может быть удалён", "Ошибка при удалении", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 			catch (Exception ex)
 			{
