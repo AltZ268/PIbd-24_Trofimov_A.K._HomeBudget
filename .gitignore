@@ -430,3 +430,6 @@ HomeBudget/appsettings.json
 bin/
 obj/
 Logs/
+*.docx
+*.xlsx
+*.pdf
