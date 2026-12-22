@@ -1,3 +1,4 @@
+using HomeBudget.Reports;
 using HomeBudget.Repositories;
 using HomeBudget.Repositories.Implementations;
 using Microsoft.Extensions.Configuration;
@@ -43,7 +44,8 @@ namespace HomeBudget
 			container.RegisterType<IFamilyMemberRepository, FamilyMemberRepository>(new TransientLifetimeManager());
 			container.RegisterType<IIncomeSourceRepository, IncomeSourceRepository>(new TransientLifetimeManager());
 			container.RegisterType<IFamilyMemberIncomeSourceRepository, FamilyMemberIncomeSourceRepository>(new TransientLifetimeManager());
-			return container;
+            container.RegisterType<ReferenceBookReport>(new TransientLifetimeManager());
+            return container;
 		}
 	}
 }
