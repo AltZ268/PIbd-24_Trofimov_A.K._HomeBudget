@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HomeBudget.Repositories.Implementations
+namespace HomeBudget
 {
 	public class DataContext : DbContext
 	{
