@@ -63,7 +63,7 @@ namespace HomeBudget.Reports.Builders
 
         public void Save()
         {
-            _mainPart.Document.Save();
+            _mainPart.Document!.Save();
             _document.Dispose();
         }
 

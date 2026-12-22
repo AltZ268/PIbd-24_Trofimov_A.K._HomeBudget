@@ -124,7 +124,7 @@ namespace HomeBudget.Reports.Builders
 
             _worksheetPart.Worksheet = worksheet;
             _worksheetPart.Worksheet.Save();
-            _workbookPart.Workbook.Save();
+            _workbookPart.Workbook!.Save();
             _document.Dispose();
         }
 

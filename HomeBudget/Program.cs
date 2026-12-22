@@ -45,6 +45,8 @@ namespace HomeBudget
 			container.RegisterType<IIncomeSourceRepository, IncomeSourceRepository>(new TransientLifetimeManager());
 			container.RegisterType<IFamilyMemberIncomeSourceRepository, FamilyMemberIncomeSourceRepository>(new TransientLifetimeManager());
             container.RegisterType<ReferenceBookReport>(new TransientLifetimeManager());
+            container.RegisterType<OperationsReport>(new TransientLifetimeManager());
+            container.RegisterType<ExpensesPieChartReport>(new TransientLifetimeManager());
             return container;
 		}
 	}
